@@ -8,6 +8,7 @@ jinja2>=3.0.0
 dvc>=3.0.0
 python-dotenv>=1.0.0
 loguru>=0.8.0
+imblearn>=0.0
 
 [dev]
 pytest>=7.0.0
