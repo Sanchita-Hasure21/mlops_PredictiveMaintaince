@@ -1,0 +1,123 @@
+2026-12-01 12:30:04 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-01 12:30:04 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-01 12:30:04 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-01 12:30:04 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-01 12:30:04 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-01 12:30:04 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-01 12:30:04 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-01 12:30:05 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-01 12:30:05 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-01 12:49:32 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-01 12:49:33 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-01 12:49:33 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-01 12:49:33 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-01 12:49:33 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-01 12:49:33 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-01 12:49:33 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-01 12:49:33 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-01 12:49:33 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-01 12:52:28 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-01 12:52:28 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-01 12:52:28 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-01 12:52:28 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-01 12:52:28 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-01 12:52:28 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-01 12:52:28 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-01 12:52:28 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-01 12:52:28 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-01 12:53:33 | INFO | src.model_predictor:model_predict:6 | Model Prediction Started.......
+2026-12-01 12:53:33 | INFO | src.model_predictor:model_predict:10 | Model Prediction Completed.......
+2026-12-01 13:03:14 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-01 13:03:14 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-01 13:03:14 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-01 13:03:14 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-01 13:03:14 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-01 13:03:14 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-01 13:03:14 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-01 13:03:14 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-01 13:03:14 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-01 13:04:19 | INFO | src.model_predictor:model_predict:6 | Model Prediction Started.......
+2026-12-01 13:04:19 | INFO | src.model_predictor:model_predict:10 | Model Prediction Completed.......
+2026-12-01 13:04:19 | INFO | src.model_evaluator:model_evaluate:8 | Model Evaluation Started.....
+2026-12-01 13:04:19 | INFO | src.model_evaluator:model_evaluate:13 | Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.99      0.99      0.99     14106
+           1       0.88      0.88      0.88       894
+
+    accuracy                           0.99     15000
+   macro avg       0.94      0.93      0.94     15000
+weighted avg       0.99      0.99      0.99     15000
+
+2026-12-01 13:04:19 | INFO | src.model_evaluator:model_evaluate:14 | Confusion Matrix:
+[[14000   106]
+ [  111   783]]
+2026-12-01 13:04:19 | INFO | src.model_evaluator:model_evaluate:16 | Model Evaluation Completed.....

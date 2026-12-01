@@ -9,6 +9,7 @@ dvc>=3.0.0
 python-dotenv>=1.0.0
 loguru>=0.8.0
 imblearn>=0.0
+flaml[automl]>=2.3.4
 
 [dev]
 pytest>=7.0.0
