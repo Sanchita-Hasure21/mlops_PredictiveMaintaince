@@ -1,0 +1,529 @@
+2026-12-03 12:17:02 | INFO | __main__:main:11 | starting Mlops Pipeline
+2026-12-03 12:17:02 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-03 12:17:02 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-03 12:17:02 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-03 12:17:02 | INFO | __main__:main:13 | Data ingestion Completed (50000, 30)
+2026-12-03 12:17:02 | INFO | __main__:main:16 | started Data Preprocessing
+2026-12-03 12:17:02 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-03 12:17:02 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-03 12:17:02 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-03 12:17:02 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-03 12:17:02 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-03 12:17:02 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-03 12:17:02 | INFO | __main__:main:18 | Data preprocessing completed
+2026-12-03 12:17:02 | INFO | __main__:main:21 | started model building
+2026-12-03 12:17:02 | ERROR | src.model_builder:model_builder:43 | An error occurred during model building:'numpy.ndarray' object has no attribute '_state'
+Traceback (most recent call last):
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 33, in <module>
+    main()
+    └ <function main at 0x000001F05EBCBA00>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 22, in main
+    automl = model_builder( X_train_resample,y_train_resample)
+             │              │                └ 0        0
+             │              │                  1        0
+             │              │                  2        0
+             │              │                  3        0
+             │              │                  4        0
+             │              │                          ..
+             │              │                  65755    1
+             │              │                  65756    1
+             │              │                  65757    1
+             │              │                  65758    1
+             │              │                  65759    1
+             │              │                  Name...
+             │              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+             │                        0.2976234 ],
+             │                       [0.55407237, 0.41834325,...
+             └ <function model_builder at 0x000001F004A92980>
+
+> File "C:\mlops_PredictiveMaintaince\mlops\src\model_builder.py", line 29, in model_builder
+    automl.fit(X_train_resample,y_train_resample,
+    │      │   │                └ 0        0
+    │      │   │                  1        0
+    │      │   │                  2        0
+    │      │   │                  3        0
+    │      │   │                  4        0
+    │      │   │                          ..
+    │      │   │                  65755    1
+    │      │   │                  65756    1
+    │      │   │                  65757    1
+    │      │   │                  65758    1
+    │      │   │                  65759    1
+    │      │   │                  Name...
+    │      │   └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │      │             0.2976234 ],
+    │      │            [0.55407237, 0.41834325,...
+    │      └ <function AutoML.fit at 0x000001F0090D9170>
+    └ <class 'flaml.automl.automl.AutoML'>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\.venv\Lib\site-packages\flaml\automl\automl.py", line 2294, in fit
+    self._state._start_time_flag = self._start_time_flag = time.time()
+    │                              │                       │    └ <built-in function time>
+    │                              │                       └ <module 'time' (built-in)>
+    │                              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │                                        0.2976234 ],
+    │                                       [0.55407237, 0.41834325,...
+    └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+              0.2976234 ],
+             [0.55407237, 0.41834325,...
+
+AttributeError: 'numpy.ndarray' object has no attribute '_state'
+2026-12-03 12:17:02 | ERROR | __main__:main:26 | An error occurred as {e}
+Traceback (most recent call last):
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 33, in <module>
+    main()
+    └ <function main at 0x000001F05EBCBA00>
+
+> File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 22, in main
+    automl = model_builder( X_train_resample,y_train_resample)
+             │              │                └ 0        0
+             │              │                  1        0
+             │              │                  2        0
+             │              │                  3        0
+             │              │                  4        0
+             │              │                          ..
+             │              │                  65755    1
+             │              │                  65756    1
+             │              │                  65757    1
+             │              │                  65758    1
+             │              │                  65759    1
+             │              │                  Name...
+             │              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+             │                        0.2976234 ],
+             │                       [0.55407237, 0.41834325,...
+             └ <function model_builder at 0x000001F004A92980>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\src\model_builder.py", line 44, in model_builder
+    raise
+
+RuntimeError: No active exception to reraise
+2026-12-03 12:17:31 | INFO | __main__:main:11 | starting Mlops Pipeline
+2026-12-03 12:17:31 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-03 12:17:31 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-03 12:17:31 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-03 12:17:31 | INFO | __main__:main:13 | Data ingestion Completed (50000, 30)
+2026-12-03 12:17:31 | INFO | __main__:main:16 | started Data Preprocessing
+2026-12-03 12:17:31 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-03 12:17:31 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-03 12:17:31 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-03 12:17:31 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-03 12:17:31 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-03 12:17:31 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-03 12:17:31 | INFO | __main__:main:18 | Data preprocessing completed
+2026-12-03 12:17:31 | INFO | __main__:main:21 | started model building
+2026-12-03 12:17:31 | ERROR | src.model_builder:model_builder:43 | An error occurred during model building:'numpy.ndarray' object has no attribute '_state'
+Traceback (most recent call last):
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 33, in <module>
+    main()
+    └ <function main at 0x00000191430BBA00>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 22, in main
+    automl = model_builder( X_train_resample,y_train_resample)
+             │              │                └ 0        0
+             │              │                  1        0
+             │              │                  2        0
+             │              │                  3        0
+             │              │                  4        0
+             │              │                          ..
+             │              │                  65755    1
+             │              │                  65756    1
+             │              │                  65757    1
+             │              │                  65758    1
+             │              │                  65759    1
+             │              │                  Name...
+             │              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+             │                        0.2976234 ],
+             │                       [0.55407237, 0.41834325,...
+             └ <function model_builder at 0x0000019156D9CF60>
+
+> File "C:\mlops_PredictiveMaintaince\mlops\src\model_builder.py", line 29, in model_builder
+    automl.fit(X_train_resample,y_train_resample,
+    │      │   │                └ 0        0
+    │      │   │                  1        0
+    │      │   │                  2        0
+    │      │   │                  3        0
+    │      │   │                  4        0
+    │      │   │                          ..
+    │      │   │                  65755    1
+    │      │   │                  65756    1
+    │      │   │                  65757    1
+    │      │   │                  65758    1
+    │      │   │                  65759    1
+    │      │   │                  Name...
+    │      │   └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │      │             0.2976234 ],
+    │      │            [0.55407237, 0.41834325,...
+    │      └ <function AutoML.fit at 0x000001916D569220>
+    └ <class 'flaml.automl.automl.AutoML'>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\.venv\Lib\site-packages\flaml\automl\automl.py", line 2294, in fit
+    self._state._start_time_flag = self._start_time_flag = time.time()
+    │                              │                       │    └ <built-in function time>
+    │                              │                       └ <module 'time' (built-in)>
+    │                              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │                                        0.2976234 ],
+    │                                       [0.55407237, 0.41834325,...
+    └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+              0.2976234 ],
+             [0.55407237, 0.41834325,...
+
+AttributeError: 'numpy.ndarray' object has no attribute '_state'
+2026-12-03 12:17:31 | ERROR | __main__:main:26 | An error occurred as {e}
+Traceback (most recent call last):
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 33, in <module>
+    main()
+    └ <function main at 0x00000191430BBA00>
+
+> File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 22, in main
+    automl = model_builder( X_train_resample,y_train_resample)
+             │              │                └ 0        0
+             │              │                  1        0
+             │              │                  2        0
+             │              │                  3        0
+             │              │                  4        0
+             │              │                          ..
+             │              │                  65755    1
+             │              │                  65756    1
+             │              │                  65757    1
+             │              │                  65758    1
+             │              │                  65759    1
+             │              │                  Name...
+             │              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+             │                        0.2976234 ],
+             │                       [0.55407237, 0.41834325,...
+             └ <function model_builder at 0x0000019156D9CF60>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\src\model_builder.py", line 29, in model_builder
+    automl.fit(X_train_resample,y_train_resample,
+    │      │   │                └ 0        0
+    │      │   │                  1        0
+    │      │   │                  2        0
+    │      │   │                  3        0
+    │      │   │                  4        0
+    │      │   │                          ..
+    │      │   │                  65755    1
+    │      │   │                  65756    1
+    │      │   │                  65757    1
+    │      │   │                  65758    1
+    │      │   │                  65759    1
+    │      │   │                  Name...
+    │      │   └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │      │             0.2976234 ],
+    │      │            [0.55407237, 0.41834325,...
+    │      └ <function AutoML.fit at 0x000001916D569220>
+    └ <class 'flaml.automl.automl.AutoML'>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\.venv\Lib\site-packages\flaml\automl\automl.py", line 2294, in fit
+    self._state._start_time_flag = self._start_time_flag = time.time()
+    │                              │                       │    └ <built-in function time>
+    │                              │                       └ <module 'time' (built-in)>
+    │                              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │                                        0.2976234 ],
+    │                                       [0.55407237, 0.41834325,...
+    └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+              0.2976234 ],
+             [0.55407237, 0.41834325,...
+
+AttributeError: 'numpy.ndarray' object has no attribute '_state'
+2026-12-03 12:17:52 | INFO | __main__:main:11 | starting Mlops Pipeline
+2026-12-03 12:17:52 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-03 12:17:52 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-03 12:17:52 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-03 12:17:52 | INFO | __main__:main:13 | Data ingestion Completed (50000, 30)
+2026-12-03 12:17:52 | INFO | __main__:main:16 | started Data Preprocessing
+2026-12-03 12:17:52 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-03 12:17:52 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-03 12:17:52 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-03 12:17:52 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-03 12:17:52 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-03 12:17:52 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-03 12:17:52 | INFO | __main__:main:18 | Data preprocessing completed
+2026-12-03 12:17:52 | INFO | __main__:main:21 | started model building
+2026-12-03 12:17:52 | ERROR | src.model_builder:model_builder:43 | An error occurred during model building:'numpy.ndarray' object has no attribute '_state'
+Traceback (most recent call last):
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 32, in <module>
+    main()
+    └ <function main at 0x000001921414BA00>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 22, in main
+    automl = model_builder( X_train_resample,y_train_resample)
+             │              │                └ 0        0
+             │              │                  1        0
+             │              │                  2        0
+             │              │                  3        0
+             │              │                  4        0
+             │              │                          ..
+             │              │                  65755    1
+             │              │                  65756    1
+             │              │                  65757    1
+             │              │                  65758    1
+             │              │                  65759    1
+             │              │                  Name...
+             │              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+             │                        0.2976234 ],
+             │                       [0.55407237, 0.41834325,...
+             └ <function model_builder at 0x0000019239F72980>
+
+> File "C:\mlops_PredictiveMaintaince\mlops\src\model_builder.py", line 29, in model_builder
+    automl.fit(X_train_resample,y_train_resample,
+    │      │   │                └ 0        0
+    │      │   │                  1        0
+    │      │   │                  2        0
+    │      │   │                  3        0
+    │      │   │                  4        0
+    │      │   │                          ..
+    │      │   │                  65755    1
+    │      │   │                  65756    1
+    │      │   │                  65757    1
+    │      │   │                  65758    1
+    │      │   │                  65759    1
+    │      │   │                  Name...
+    │      │   └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │      │             0.2976234 ],
+    │      │            [0.55407237, 0.41834325,...
+    │      └ <function AutoML.fit at 0x000001923E549170>
+    └ <class 'flaml.automl.automl.AutoML'>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\.venv\Lib\site-packages\flaml\automl\automl.py", line 2294, in fit
+    self._state._start_time_flag = self._start_time_flag = time.time()
+    │                              │                       │    └ <built-in function time>
+    │                              │                       └ <module 'time' (built-in)>
+    │                              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │                                        0.2976234 ],
+    │                                       [0.55407237, 0.41834325,...
+    └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+              0.2976234 ],
+             [0.55407237, 0.41834325,...
+
+AttributeError: 'numpy.ndarray' object has no attribute '_state'
+2026-12-03 12:17:52 | ERROR | __main__:main:26 | An error occurred as {e}
+Traceback (most recent call last):
+
+  File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 32, in <module>
+    main()
+    └ <function main at 0x000001921414BA00>
+
+> File "C:\mlops_PredictiveMaintaince\mlops\main.py", line 22, in main
+    automl = model_builder( X_train_resample,y_train_resample)
+             │              │                └ 0        0
+             │              │                  1        0
+             │              │                  2        0
+             │              │                  3        0
+             │              │                  4        0
+             │              │                          ..
+             │              │                  65755    1
+             │              │                  65756    1
+             │              │                  65757    1
+             │              │                  65758    1
+             │              │                  65759    1
+             │              │                  Name...
+             │              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+             │                        0.2976234 ],
+             │                       [0.55407237, 0.41834325,...
+             └ <function model_builder at 0x0000019239F72980>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\src\model_builder.py", line 29, in model_builder
+    automl.fit(X_train_resample,y_train_resample,
+    │      │   │                └ 0        0
+    │      │   │                  1        0
+    │      │   │                  2        0
+    │      │   │                  3        0
+    │      │   │                  4        0
+    │      │   │                          ..
+    │      │   │                  65755    1
+    │      │   │                  65756    1
+    │      │   │                  65757    1
+    │      │   │                  65758    1
+    │      │   │                  65759    1
+    │      │   │                  Name...
+    │      │   └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │      │             0.2976234 ],
+    │      │            [0.55407237, 0.41834325,...
+    │      └ <function AutoML.fit at 0x000001923E549170>
+    └ <class 'flaml.automl.automl.AutoML'>
+
+  File "C:\mlops_PredictiveMaintaince\mlops\.venv\Lib\site-packages\flaml\automl\automl.py", line 2294, in fit
+    self._state._start_time_flag = self._start_time_flag = time.time()
+    │                              │                       │    └ <built-in function time>
+    │                              │                       └ <module 'time' (built-in)>
+    │                              └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+    │                                        0.2976234 ],
+    │                                       [0.55407237, 0.41834325,...
+    └ array([[0.61865158, 0.55603719, 0.53965409, ..., 0.        , 0.5208038 ,
+              0.2976234 ],
+             [0.55407237, 0.41834325,...
+
+AttributeError: 'numpy.ndarray' object has no attribute '_state'
+2026-12-03 12:21:43 | INFO | __main__:main:11 | starting Mlops Pipeline
+2026-12-03 12:21:43 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-03 12:21:43 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-03 12:21:43 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-03 12:21:43 | INFO | __main__:main:13 | Data ingestion Completed (50000, 30)
+2026-12-03 12:21:43 | INFO | __main__:main:16 | started Data Preprocessing
+2026-12-03 12:21:43 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-03 12:21:44 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-03 12:21:44 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-03 12:21:44 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-03 12:21:44 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-03 12:21:44 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-03 12:21:44 | INFO | __main__:main:18 | Data preprocessing completed
+2026-12-03 12:21:44 | INFO | __main__:main:21 | started model building
+2026-12-03 12:22:49 | INFO | __main__:main:23 | model building completed
+2026-12-03 12:50:50 | INFO | __main__:main:11 | starting Mlops Pipeline
+2026-12-03 12:50:50 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-03 12:50:50 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-03 12:50:50 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-03 12:50:50 | INFO | __main__:main:13 | Data ingestion Completed (50000, 30)
+2026-12-03 12:50:50 | INFO | __main__:main:16 | starting Data Preprocessing
+2026-12-03 12:50:50 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-03 12:50:50 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-03 12:50:50 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-03 12:50:50 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-03 12:50:50 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-03 12:50:50 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-03 12:50:50 | INFO | __main__:main:18 | Data preprocessing completed
+2026-12-03 12:50:50 | INFO | __main__:main:21 | starting model building
+2026-12-03 12:51:59 | INFO | __main__:main:23 | model building completed
+2026-12-03 12:51:59 | INFO | __main__:main:26 | starting model Prediction
+2026-12-03 12:52:00 | INFO | __main__:main:28 | model Prediction Completed 
+2026-12-03 13:10:13 | INFO | __main__:main:11 | starting Mlops Pipeline
+2026-12-03 13:10:13 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-12-03 13:10:13 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-12-03 13:10:13 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-12-03 13:10:13 | INFO | __main__:main:13 | Data ingestion Completed (50000, 30)
+2026-12-03 13:10:13 | INFO | __main__:main:16 | starting Data Preprocessing
+2026-12-03 13:10:13 | INFO | src.data_preprocessing:data_preprocessing:12 | Data Preprocessing Started........
+2026-12-03 13:10:13 | INFO | src.data_preprocessing:data_preprocessing:14 | After dropping duplicated values :(50000, 30)
+2026-12-03 13:10:13 | INFO | src.data_preprocessing:data_preprocessing:23 | Independent Columns [X]: Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and Target Column [y] failure_within_7_days 
+2026-12-03 13:10:13 | INFO | src.data_preprocessing:data_preprocessing:29 | After data split into train and test: Train Data --> (35000, 24) | Test Data --> (15000, 24)
+2026-12-03 13:10:13 | INFO | src.data_preprocessing:data_preprocessing:55 |  Before Balance the target Column: (35000,) | After Balance the target column (65760,)
+2026-12-03 13:10:13 | INFO | src.data_preprocessing:data_preprocessing:58 | Data Preprocessing Completed Successfully....
+2026-12-03 13:10:13 | INFO | __main__:main:18 | Data preprocessing completed
+2026-12-03 13:10:13 | INFO | __main__:main:21 | starting model building
+2026-12-03 13:11:15 | INFO | __main__:main:23 | model building completed
+2026-12-03 13:11:15 | INFO | __main__:main:26 | starting model Prediction
+2026-12-03 13:11:15 | INFO | __main__:main:28 | model Prediction Completed 
+2026-12-03 13:11:15 | INFO | __main__:main:31 | starting Model evaluation
+2026-12-03 13:11:15 | INFO | src.model_evaluator:model_evaluator:24 | Model evaluation metrics: 
+ Accuracy:0.9874
+ Precision: 0.9389788293897883
+ Recall: 0.843400447427293
+ F1_score:0.8886269888037713
+ Classification report:              precision    recall  f1-score   support
+
+           0       0.99      1.00      0.99     14106
+           1       0.94      0.84      0.89       894
+
+    accuracy                           0.99     15000
+   macro avg       0.96      0.92      0.94     15000
+weighted avg       0.99      0.99      0.99     15000
+
+2026-12-03 13:11:15 | INFO | __main__:main:33 | model Evaluation completed
